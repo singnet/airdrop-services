@@ -87,7 +87,8 @@ class TokenTransferCardanoService:
     headers = {'content-type': 'application/json'}
 
 
-BlockFrostAPIBaseURL = "https://cardano-preprod.blockfrost.io/api"
+# Demeter's Blockfrost-compatible API. It takes the key of a Demeter port in BlockFrostAccountDetails.project_id
+BlockFrostAPIBaseURL = "https://cardano-preprod.blockfrost-m1.dmtr.host/api"
 
 TOTAL_WALLET_BALANCE_IN_COGS = 97105121106709400
 TOTAL_STAKE_BALANCE_IN_COGS = 10389461190327767

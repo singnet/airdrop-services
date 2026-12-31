@@ -374,6 +374,9 @@ class UserRegistrationServices:
                     to_delete.append(registration)
             except BlockFrostApiError as error:
                 logger.warning(f"Failed load transaction {registration.tx_hash} with blockfrost error {error}")
+                # Any other error, such as an outage or a rejected key, says nothing about the transaction
+                if error.status_code != HTTPStatus.NOT_FOUND:
+                    continue
                 row_created = registration.row_created.replace(tzinfo=datetime.timezone.utc)
                 if datetime_in_utcnow() - row_created > datetime.timedelta(hours=48):
                     logger.warning(f"Transaction live time expired, deleted transaction {registration.tx_hash}")
